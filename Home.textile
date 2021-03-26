@@ -1,0 +1,29 @@
+	Documentación de funcionamiento del componente
+* Leer del bus de ION con los providers configurados:
+Se define en el fichero "application.properties":
+Ejemplo:
+mkv.providers=mts.cm_depth,senaf.cm_depth
+
+mkv.mts.cm_depth.source=MTS
+mkv.mts.cm_depth.currency=EUR
+mkv.mts.cm_depth.instrument=CM_DEPTH
+mkv.mts.cm_depth.record=DEPTH
+mkv.mts.cm_depth.fields=Id,Ask0,Bid0,AskSize0,BidSize0
+
+mkv.senaf.cm_depth.source=SENAF
+mkv.senaf.cm_depth.currency=EUR
+mkv.senaf.cm_depth.instrument=CM_DEPTH
+mkv.senaf.cm_depth.record=DEPTH
+mkv.senaf.cm_depth.fields=Id,Ask0,Bid0,AskSize0,BidSize0
+
+* Recibir los updates de cambios de precios-qty de cada isntrumento:
+Se reciben en la funcion "update(BusRetransmitter)" de la clase de Manager.java.
+
+* Realizar el almacenamiento de la informacion:
+En la clase Manager.java, en cada update de cambio de precio-qty, se almacenara la informacion en la siguiente estructura de datos:
+private Map<String, Map<String, TreeMap<Long, ElemtPriceQty>>> mapProviderIsinVwap;
+
+* Tratar la informacion para el calculo de Vwap:
+En cada cambio de precio-qty, tras el almacenamiento de la informacion, se procedera a calcular Vwap:
+private void calculateVwapIsin(String provider, String isin, String askBid, TreeMap<Long, ElemtPriceQty> treeMapAskBid)
+
