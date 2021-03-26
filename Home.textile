@@ -1,4 +1,7 @@
 	Documentación de funcionamiento del componente
+* El componente arranca con la clase "App.java".
+En esta clase se instanciara el xml "cfg/gov/beans.xml", donde recoge todas las instancias de clases.
+   Dentro de dicho beans.xml, se añadirá se llamara a env-config.xml, donde se añadira al classpath fichero necesarios para su funcionamiento(properties, configs etc). 
 * Leer del bus de ION con los providers configurados:
 Se define en el fichero "application.properties":
 
