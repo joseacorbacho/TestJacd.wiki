@@ -1,7 +1,7 @@
 	Documentación de funcionamiento del componente
 * Leer del bus de ION con los providers configurados:
 Se define en el fichero "application.properties":
-Ejemplo:
+
 mkv.providers=mts.cm_depth,senaf.cm_depth
 
 mkv.mts.cm_depth.source=MTS
